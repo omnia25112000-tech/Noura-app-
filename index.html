@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نورا — مساعدتك وصديقتك ورفيقة أحلامك</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .mode-transition { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+    .pulse-ring { animation: pulseRing 1.8s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-6 text-slate-800">
+
+  <!-- Android Phone Frame -->
+  <div class="w-full max-w-md h-[92vh] max-h-[860px] bg-[#FAF9F6] rounded-[2rem] shadow-2xl border border-slate-200 flex flex-col overflow-hidden relative">
+
+    <!-- Top App Bar -->
+    <header id="appHeader" class="px-3.5 pt-3.5 pb-2.5 bg-white border-b border-slate-100 flex items-center justify-between gap-2 shrink-0 mode-transition">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="avatarBadge" class="w-10 h-10 rounded-2xl bg-teal-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0 mode-transition">
+          ن
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-base text-slate-900 truncate">نورا</h1>
+            <span id="onlineDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block" title="متصلة"></span>
+          </div>
+          <p id="modeSubtitle" class="text-[11px] text-slate-500 truncate">تنظيم يومك، شغلك، ومذاكرة التخصص</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="wakeLockBtn" type="button" title="وضع النداء الصوتي (يا نورا)" class="p-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs">📻</button>
+        <button id="morningBtn" type="button" title="رسالة الصباح" class="p-1.5 rounded-full bg-amber-50 text-amber-600 hover:bg-amber-100 text-sm">☀️</button>
+        <button id="eveningBtn" type="button" title="قفلة اليوم" class="p-1.5 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-sm">🌙</button>
+        <button id="modeToggleBtn" type="button" class="px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 border bg-teal-50 text-teal-800 border-teal-200 hover:opacity-90 mode-transition">
+          <span id="modeIcon">📋</span>
+          <span id="modeLabel">مود المساعدة</span>
+        </button>
+        <button id="settingsBtn" type="button" aria-label="الإعدادات" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-hidden relative flex flex-col">
+
+      <!-- TAB 1: CHAT -->
+      <section id="tab-chat" class="flex-1 flex flex-col overflow-hidden">
+        <div id="modeBanner" class="px-3.5 py-2 text-xs font-semibold bg-teal-50/70 text-teal-800 border-b border-teal-100 flex items-center justify-between gap-2 mode-transition">
+          <span id="modeBannerText" class="truncate">جاهزة أرتبلك يومك وأوسع مداركك</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="connectionBadge" class="px-2 py-0.5 rounded-full bg-white/80 text-[10px] border border-teal-200">تجربة ذكية</span>
+            <button id="liveVoiceBtn" type="button" class="hidden px-2.5 py-1 rounded-full bg-violet-600 text-white text-[11px] font-bold hover:bg-violet-700 flex items-center gap-1">
+              <span>🎙️</span>
+              <span>محادثة صوتية</span>
+            </button>
+            <button id="ttsToggleBtn" type="button" title="تشغيل/إيقاف الصوت" class="px-2 py-0.5 rounded-full bg-white/80 text-[11px] border border-slate-200">
+              🔊 صوت
+            </button>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div id="quickPrompts" class="px-3 py-2 flex gap-2 overflow-x-auto no-scrollbar border-t border-slate-100 bg-white/70 shrink-0"></div>
+
+        <form id="chatForm" class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+          <input id="chatInput" type="text" autocomplete="off" placeholder="اسألي نورا أو رتبي جدولك..." class="flex-1 bg-slate-100 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <button id="sendBtn" type="submit" class="w-10 h-10 rounded-full bg-teal-700 text-white flex items-center justify-center hover:opacity-90 shrink-0 mode-transition" aria-label="إرسال">
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 2: SCHEDULE & WORKOUTS -->
+      <section id="tab-schedule" class="hidden flex-1 flex-col overflow-hidden">
+        <div class="p-3.5 bg-white border-b border-slate-100 space-y-2.5 shrink-0">
+          <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button id="subTabTasks" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-2xs">📅 مهام اليوم</button>
+            <button id="subTabWorkouts" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-600">💪 تمارين البيت (بدون آلات)</button>
+          </div>
+
+          <div id="tasksHeaderBox" class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-extrabold text-sm text-slate-900">جدولك النهارده</h2>
+                <p id="scheduleStats" class="text-xs text-slate-500">0 من 0 مهام خلصت</p>
+              </div>
+              <div class="flex gap-2">
+                <button id="smartOrganizeBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                  ✨ رتبيلي يومي
+                </button>
+                <button id="openAddTaskBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-teal-700 text-white hover:opacity-90 mode-transition">
+                  + مهمة
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="scheduleProgress" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="scheduleFilters" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+
+          <div id="workoutsHeaderBox" class="hidden">
+            <h2 class="font-extrabold text-sm text-slate-900">جدول صحتك في البيت (بدون آلات)</h2>
+            <p class="text-xs text-slate-500">تمارين بسيطة 15–20 دقيقة تقدري تستمري عليها بسهولة</p>
+          </div>
+        </div>
+
+        <div id="taskList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+        <div id="workoutList" class="hidden flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+      </section>
+
+      <!-- TAB 3: ACTIVITIES, WEEKLY PICKS, KNOWLEDGE & CHARISMA -->
+      <section id="tab-activities" class="hidden flex-1 flex-col overflow-hidden">
+        <div class="p-3.5 bg-white border-b border-slate-100 space-y-2.5 shrink-0">
+          <div class="flex gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+            <button id="subActFree" type="button" class="flex-1 py-1.5 rounded-lg bg-white text-violet-700 shadow-2xs">⏱️ وقت الفراغ</button>
+            <button id="subActPicks" type="button" class="flex-1 py-1.5 rounded-lg text-slate-600">🎬 ترشيحات</button>
+            <button id="subActGrowth" type="button" class="flex-1 py-1.5 rounded-lg text-slate-600">🌍 مدارك وكاريزما</button>
+          </div>
+
+          <div id="freeTimeControls" class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">معاكي وقت قد إيه؟</label>
+                <select id="freeTimeSelect" class="w-full border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 font-semibold">
+                  <option value="15">15 دقيقة</option>
+                  <option value="30" selected>30 دقيقة</option>
+                  <option value="60">ساعة</option>
+                  <option value="120">ساعتين أو أكتر</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">مكانك وظروفك؟</label>
+                <select id="placeSelect" class="w-full border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs bg-slate-50 font-semibold">
+                  <option value="الكل">أي مكان</option>
+                  <option value="في البيت">في البيت</option>
+                  <option value="في الشغل">في الشغل</option>
+                  <option value="في المواصلات">في المواصلات</option>
+                  <option value="برة / كافيه">برة / كافيه</option>
+                </select>
+              </div>
+            </div>
+            <div id="moodFilters" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+        </div>
+
+        <div id="activityList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div id="weeklyPicksList" class="hidden flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div id="growthList" class="hidden flex-1 overflow-y-auto p-4 space-y-3"></div>
+      </section>
+
+      <!-- TAB 4: PROJECTS (HABITS, GIT STUDY, PODCAST, SOCIAL TRENDS, DRAWING) -->
+      <section id="tab-habits" class="hidden flex-1 flex-col overflow-hidden">
+        <div class="p-3 bg-white border-b border-slate-100 space-y-2.5 shrink-0">
+          <div class="flex gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold overflow-x-auto no-scrollbar">
+            <button id="subHabitsMain" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs whitespace-nowrap">✅ عاداتي</button>
+            <button id="subHabitsStudy" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600 whitespace-nowrap">🩺 GIT &amp; Liver</button>
+            <button id="subHabitsPodcast" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600 whitespace-nowrap">🎙️ البودكاست</button>
+            <button id="subHabitsSocial" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600 whitespace-nowrap">📱 ترندات وبوستات</button>
+            <button id="subHabitsDrawing" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600 whitespace-nowrap">🎨 دودلنج وألبومي</button>
+          </div>
+
+          <div id="habitsHeaderBox" class="space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-extrabold text-sm text-slate-900">متابعة عاداتك اليومية</h2>
+                <p id="habitStats" class="text-xs text-slate-500">0 من 0 عادات النهارده</p>
+              </div>
+              <button id="openAddHabitBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
+                + عادة جديدة
+              </button>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="habitProgress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="studyHeaderBox" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-extrabold text-sm text-slate-900">مذاكرة GIT, Liver &amp; Endoscopy</h2>
+                <p id="studyStats" class="text-xs text-slate-500">0 من 0 مواضيع</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-bold">تريكات الشغل + مصادر</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="studyProgress" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="habitList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+        <div id="studyList" class="hidden flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div id="podcastPlanList" class="hidden flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div id="socialList" class="hidden flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div id="drawingList" class="hidden flex-1 overflow-y-auto p-4 space-y-3"></div>
+      </section>
+
+      <!-- TAB 5: VISION BOARD -->
+      <section id="tab-vision" class="hidden flex-1 flex-col overflow-hidden">
+        <div class="p-4 bg-white border-b border-slate-100 flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="font-extrabold text-base text-slate-900">Vision Board — لوحة أحلامك</h2>
+            <p class="text-xs text-slate-500">أهدافك الفترة الجاية اللي بنبنيها سوا ✨</p>
+          </div>
+          <button id="openAddVisionBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">
+            + هدف جديد
+          </button>
+        </div>
+        <div id="visionGrid" class="flex-1 overflow-y-auto p-4 grid grid-cols-1 gap-3 content-start"></div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bg-white border-t border-slate-200 px-1.5 py-2 flex items-center justify-around shrink-0">
+      <button type="button" data-tab="chat" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-teal-700 font-bold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        <span>الشات</span>
+      </button>
+
+      <button type="button" data-tab="schedule" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-500 font-semibold text-[10px] relative">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span>جدولي</span>
+        <span id="pendingBadge" class="absolute -top-0.5 left-1 bg-rose-500 text-white text-[9px] font-bold px-1.5 rounded-full">0</span>
+      </button>
+
+      <button type="button" data-tab="activities" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span>أنشطة</span>
+      </button>
+
+      <button type="button" data-tab="habits" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>مشاريعي</span>
+      </button>
+
+      <button type="button" data-tab="vision" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+        </svg>
+        <span>أحلامي</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap"></div>
+
+    <!-- LOCK SCREEN / BACKGROUND WAKE WORD SIMULATOR -->
+    <div id="wakeLockOverlay" class="hidden absolute inset-0 bg-slate-950 text-white z-50 flex flex-col items-center justify-between p-6">
+      <div class="w-full flex items-center justify-between text-xs text-slate-400">
+        <span>الشاشة مقفولة • وضع النداء بالخلفية</span>
+        <button id="closeWakeLockBtn" type="button" class="px-3 py-1 rounded-full bg-white/10 text-white font-bold">رجوع</button>
+      </div>
+      <div class="text-center space-y-2">
+        <div class="text-5xl font-extrabold tracking-tight">10:30</div>
+        <p class="text-xs text-slate-400">نورا في وضع الاستماع بالخلفية (Android Foreground Service)</p>
+      </div>
+      <div class="w-full space-y-3 text-center">
+        <button id="sayYaNouraBtn" type="button" class="w-full py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-500 font-extrabold text-sm shadow-lg">
+          🎙️ قولي "يا نورا" (أو اضغطي هنا للتجربة)
+        </button>
+        <p class="text-[11px] text-slate-400 leading-relaxed">في تطبيق الأندرويد الفعلي، خدمة <code class="text-violet-300">NouraWakeWordService</code> بتشتغل في الخلفية وتفتح نورا أول ما تنادي اسمها.</p>
+      </div>
+    </div>
+
+    <!-- LIVE VOICE CALL OVERLAY -->
+    <div id="voiceCallOverlay" class="hidden absolute inset-0 bg-gradient-to-b from-violet-900 via-violet-800 to-slate-900 text-white z-50 flex flex-col items-center justify-between p-6">
+      <div class="w-full flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold">مكالمة صوتية مباشرة</span>
+        <button id="endVoiceCallBtn" type="button" class="px-3 py-1 rounded-full bg-rose-500 hover:bg-rose-600 text-xs font-bold">إنهاء</button>
+      </div>
+
+      <div class="flex flex-col items-center text-center space-y-4">
+        <div class="relative flex items-center justify-center">
+          <div id="voicePulse" class="hidden absolute w-28 h-28 rounded-full bg-violet-400/40 pulse-ring"></div>
+          <div class="w-24 h-24 rounded-full bg-violet-600 border-4 border-violet-300 flex items-center justify-center text-3xl font-extrabold shadow-xl relative z-10">
+            ن
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-extrabold">نورا</h3>
+          <p id="voiceStatusText" class="text-xs text-violet-200 mt-1">اضغطي على المايك واتكلمي براحتك...</p>
+        </div>
+        <div id="voiceTranscriptBox" class="w-full max-w-xs bg-white/10 rounded-2xl p-3 text-xs leading-relaxed min-h-[72px] text-violet-50">
+          أنا سامعاكي يا قمر، احكيلي اللي في بالك بصوتك 💜
+        </div>
+      </div>
+
+      <div class="w-full space-y-3">
+        <div class="flex justify-center">
+          <button id="micTalkBtn" type="button" class="px-6 py-3.5 rounded-full bg-white text-violet-900 font-extrabold text-sm shadow-lg hover:bg-violet-50 flex items-center gap-2">
+            <span>🎙️</span>
+            <span id="micBtnLabel">اتكلمي دلوقتي</span>
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <input id="voiceFallbackInput" type="text" placeholder="أو اكتبي هنا ونورا ترد بالصوت..." class="flex-1 bg-white/15 border border-white/20 rounded-full px-3.5 py-2 text-xs text-white placeholder-violet-200 focus:outline-none" />
+          <button id="voiceFallbackSend" type="button" class="px-4 py-2 rounded-full bg-violet-500 text-xs font-bold hover:bg-violet-400">ردي بصوتك</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MORNING BRIEF MODAL -->
+    <div id="morningModal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-2xl p-5 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-base text-amber-700">☀️ رسالة الصباح</h3>
+          <button id="speakMorningBtn" type="button" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">🔊 اسمعيها</button>
+        </div>
+        <p id="morningMessageText" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-amber-50/60 p-3.5 rounded-xl border border-amber-100"></p>
+        <button id="closeMorningBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-600 text-white text-sm font-bold hover:bg-amber-700">يلا نبدأ اليوم بحماس!</button>
+      </div>
+    </div>
+
+    <!-- END OF DAY CHECK-IN MODAL -->
+    <div id="eveningModal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-2xl p-5 space-y-3 shadow-xl max-h-[85vh] overflow-y-auto">
+        <h3 class="font-extrabold text-base text-indigo-900">🌙 قفلة اليوم وتفريغ المشاعر</h3>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">حاسة بإيه دلوقتي؟</label>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-mood="مبسوطة 😊" class="mood-choice py-1.5 rounded-xl border text-xs font-semibold bg-indigo-50 border-indigo-300 text-indigo-800">😊 مبسوطة</button>
+            <button type="button" data-mood="تمام 🙂" class="mood-choice py-1.5 rounded-xl border text-xs font-semibold bg-slate-50 border-slate-200">🙂 تمام</button>
+            <button type="button" data-mood="مضغوطة 😣" class="mood-choice py-1.5 rounded-xl border text-xs font-semibold bg-slate-50 border-slate-200">😣 مضغوطة</button>
+            <button type="button" data-mood="تعبانة 😴" class="mood-choice py-1.5 rounded-xl border text-xs font-semibold bg-slate-50 border-slate-200">😴 تعبانة</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-emerald-700 mb-1">حاجة حلوة أو إنجاز مبسوطة بيه النهارده:</label>
+          <textarea id="eveningPos" rows="2" placeholder="مثلاً: ذاكرت درس المناظير أو صورت ترند..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-rose-700 mb-1">حاجة ضايقتك أو شايلاها في قلبك (تفريغ):</label>
+          <textarea id="eveningNeg" rows="2" placeholder="طلعي أي زعل أو توتر هنا..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div id="eveningReportBox" class="hidden bg-indigo-50 border border-indigo-100 rounded-xl p-3 text-xs text-indigo-950 leading-relaxed whitespace-pre-line"></div>
+        <div class="flex gap-2 pt-1">
+          <button id="submitEveningBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-700 text-white text-sm font-bold hover:bg-indigo-800">طلعي تقرير يومي</button>
+          <button id="closeEveningBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="hidden absolute inset-0 bg-slate-900/40 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full rounded-2xl p-5 space-y-3 shadow-xl">
+        <h3 class="font-extrabold text-base text-slate-900">إضافة مهمة لجدولك</h3>
+        <input id="newTaskTitle" type="text" placeholder="مثلاً: مذاكرة موضوع Upper GI Bleeding" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="newTaskTime" type="text" value="04:00 م" placeholder="الميعاد" class="border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <select id="newTaskCategory" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+            <option value="شغل">شغل</option>
+            <option value="شخصي">شخصي</option>
+            <option value="صحة وراحة">صحة وراحة</option>
+          </select>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button id="saveTaskBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold hover:opacity-90">حفظ المهمة</button>
+          <button id="cancelTaskBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div id="addHabitModal" class="hidden absolute inset-0 bg-slate-900/40 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full rounded-2xl p-5 space-y-3 shadow-xl">
+        <h3 class="font-extrabold text-base text-slate-900">إضافة عادة يومية جديدة</h3>
+        <input id="newHabitTitle" type="text" placeholder="مثلاً: تمرين رسم 15 دقيقة" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <div class="flex gap-2 pt-1">
+          <button id="saveHabitBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">حفظ العادة</button>
+          <button id="cancelHabitBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Vision Goal Modal -->
+    <div id="addVisionModal" class="hidden absolute inset-0 bg-slate-900/40 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full rounded-2xl p-5 space-y-3 shadow-xl">
+        <h3 class="font-extrabold text-base text-slate-900">إضافة هدف لـ Vision Board</h3>
+        <input id="newVisionTitle" type="text" placeholder="مثلاً: إتقان أساسيات مناظير الجهاز الهضمي" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="newVisionCategory" class="border border-slate-200 rounded-xl px-3 py-2 text-xs bg-white">
+            <option value="طب وتخصص 🩺">طب وتخصص 🩺</option>
+            <option value="بودكاست ومحتوى 🎙️">بودكاست ومحتوى 🎙️</option>
+            <option value="صحة وجسم 💪">صحة وجسم 💪</option>
+            <option value="فن وهواية 🎨">فن وهواية 🎨</option>
+          </select>
+          <input id="newVisionTimeframe" type="text" value="خلال 3 شهور" placeholder="المدة" class="border border-slate-200 rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <input id="newVisionAffirmation" type="text" placeholder="جملة تشجيعية للهدف ده..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs" />
+        <div class="flex gap-2 pt-1">
+          <button id="saveVisionBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700">إضافة للوحة</button>
+          <button id="cancelVisionBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings / Internet Connection Modal -->
+    <div id="settingsModal" class="hidden absolute inset-0 bg-slate-900/40 backdrop-blur-xs z-40 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-2xl p-5 space-y-3 shadow-xl">
+        <h3 class="font-extrabold text-base text-slate-900">إعدادات الاتصال بالإنترنت</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          عشان نورا تبحثلك على الإنترنت وتجيبلك أحدث المصادر الطبية، حلقات البودكاست، والترندات، ضيفي <span class="font-bold">Gemini API Key</span> مجاني من Google AI Studio.
+        </p>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-600" dir="ltr" />
+        <div class="flex gap-2 pt-1">
+          <button id="saveSettingsBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold hover:opacity-90">حفظ</button>
+          <button id="closeSettingsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'noura_app_state_v4';
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            tasks: state.tasks,
+            habits: state.habits,
+            workouts: state.workouts,
+            visionGoals: state.visionGoals,
+            studyTopics: state.studyTopics,
+            podcastSteps: state.podcastSteps,
+            podcastGrowth: state.podcastGrowth,
+            drawingAlbum: state.drawingAlbum,
+            apiKey: state.apiKey
+          }));
+        } catch (e) {}
+      }
+
+      const saved = loadSavedState();
+
+      const state = {
+        mode: 'assistant',
+        activeTab: 'chat',
+        taskFilter: 'الكل',
+        moodFilter: 'الكل',
+        eveningMood: 'مبسوطة 😊',
+        ttsEnabled: true,
+        podcastIdeaIndex: 0,
+        socialFilter: 'الكل',
+        apiKey: saved?.apiKey || '',
+        isTyping: false,
+        tasks: saved?.tasks || [
+          { id: 't1', title: 'مراجعة إيميلات الشغل وتحديد الأولويات', time: '09:30 ص', category: 'شغل', done: true },
+          { id: 't2', title: 'مذاكرة Upper GI Bleeding & Endoscopy', time: '04:00 م', category: 'شغل', done: false },
+          { id: 't3', title: 'تسجيل فويس نوت لـ حلقة البودكاست', time: '07:30 م', category: 'شخصي', done: false }
+        ],
+        habits: saved?.habits || [
+          { id: 'h1', title: 'شرب 8 كوبايات مية', streak: 4, done: false },
+          { id: 'h2', title: 'مذاكرة موضوع طبي + فيديو توضيحي', streak: 3, done: false },
+          { id: 'h3', title: 'أذكار أو تنفس هادي 10 دقايق', streak: 5, done: false }
+        ],
+        studyTopics: saved?.studyTopics || [
+          {
+            id: 's1', module: 'Esophagus & Stomach', title: 'Upper GI Bleeding & Peptic Ulcer',
+            tricks: 'تريكة الشغل: قبل المنظار قيّمي الـ ABCs، ركبي 2 wide-bore cannulas، ابدأي IV PPI (bolus + infusion)، ولو مريض كبد ادي Terlipressin + Ceftriaxone فوراً!',
+            book: 'Sleisenger & Fordtran Ch. 20 / ESGE Non-variceal UGIB Guideline',
+            bookUrl: 'https://www.esge.com/guidelines/',
+            videoName: 'Ninja Nerd — GI Bleeding',
+            videoUrl: 'https://www.youtube.com/@NinjaNerdOfficial',
+            done: false
+          },
+          {
+            id: 's2', module: 'Liver & Portal HTN', title: 'Cirrhosis Complications (Ascites, SBP, HE)',
+            tricks: 'تريكة الشغل: أي مريض Ascites داخل الطوارئ أو ساءت حالته لازم Diagnostic Paracentesis! لو PMN ≥ 250 ده SBP (اعطي Cefotaxime + Albumin يوم 1 و 3).',
+            book: "Sherlock's Diseases of the Liver / AASLD Ascites Guidance",
+            bookUrl: 'https://www.aasld.org/practice-guidelines',
+            videoName: 'Osmosis — Cirrhosis & Ascites',
+            videoUrl: 'https://www.osmosis.org/',
+            done: false
+          },
+          {
+            id: 's3', module: 'Liver', title: 'Viral Hepatitis (HBV & HCV) & MASLD',
+            tricks: 'تريكة الشغل: فرّقي بين Chronic HBV phases (HBeAg, HBV DNA, ALT) ودايماً افحصي Anti-HBc قبل أي immunosuppressive therapy عشان الـ reactivation!',
+            book: "Harrison's Principles / EASL Clinical Practice Guidelines",
+            bookUrl: 'https://easl.eu/publications/clinical-practice-guidelines/',
+            videoName: 'Lecturio — Hepatitis B & C',
+            videoUrl: 'https://www.lecturio.com/',
+            done: false
+          },
+          {
+            id: 's4', module: 'Endoscopy', title: 'EGD, Colonoscopy & Therapeutic Tricks',
+            tricks: 'تريكة المناظير: في الـ Variceal bleeding الـ Band Ligation هو الأساس؛ في الـ Ulcer (Forrest Ia/Ib/IIa) استخدمي Dual therapy (Adrenaline + Clip أو Thermal) مش Adrenaline لوحده!',
+            book: 'ASGE Standards of Practice / Cotton & Williams Practical GI Endoscopy',
+            bookUrl: 'https://www.asge.org/home/practice-support/guidelines',
+            videoName: 'GI Endoscopy Journal Videos',
+            videoUrl: 'https://www.giejournal.org/',
+            done: false
+          },
+          {
+            id: 's5', module: 'Pancreas & Intestine', title: 'Acute Pancreatitis & IBD (UC / Crohn’s)',
+            tricks: 'تريكة الشغل: في Acute Pancreatitis السوائل المبكرة المعتدلة (Lactated Ringer’s) والتغذية الفموية المبكرة أول ما الألم يهدى أحسن من الصيام الطويل.',
+            book: 'ACG Clinical Guidelines / Sleisenger IBD Chapters',
+            bookUrl: 'https://gi.org/guidelines/',
+            videoName: 'Ninja Nerd — IBD & Pancreatitis',
+            videoUrl: 'https://www.youtube.com/@NinjaNerdOfficial',
+            done: false
+          }
+        ],
+        podcastIdeas: [
+          { title: 'الحلقة 1: إزاي تصنعي عالمك الخاص وسط زحمة الحياة؟', angle: 'اتكلمي عن ليه كل شخص محتاج مساحة هادية يفرغ فيها أفكاره ويعيد شحن طاقته من غير ذنب.', sourceTitle: 'مقالات علم النفس الإيجابي — Psychology Today', sourceUrl: 'https://www.psychologytoday.com/' },
+          { title: 'الحلقة 2: النسخة الأحسن من نفسك مش معناها الكمال', angle: 'ناقشي إزاي نتقبل عيوبنا وإحنا بنطور نفسنا خطوة بخطوة، وإيه الفرق بين التطور الصحي والضغط على النفس.', sourceTitle: 'كتاب العادات الذرية — James Clear', sourceUrl: 'https://jamesclear.com/articles' },
+          { title: 'الحلقة 3: فن البدايات الصغيرة وازاي نكسر الخوف من رأي الناس', angle: 'احكي تجربة شخصية أو موقف غير نظرتك، وادي 3 خطوات عملية للمستمع يبدأ بيها حاجة مأجلها.', sourceTitle: 'TED Talks — Self Growth', sourceUrl: 'https://www.ted.com/topics/personal+growth' }
+        ],
+        podcastGrowth: saved?.podcastGrowth || [
+          { id: 'pg1', title: 'تقطيع كل حلقة لـ 3 Reels/Shorts (أقوى 30 ثانية) مع Subtitles واضحة', done: false },
+          { id: 'pg2', title: 'استخدام Hook قوي في أول 10 ثواني من الحلقة يشد المستمع', done: false },
+          { id: 'pg3', title: 'النشر المتزامن على Spotify و Apple Podcasts و YouTube بنفس الميعاد أسبوعياً', done: false },
+          { id: 'pg4', title: 'التفاعل مع المستمعين بسؤال في نهاية كل حلقة ومشاركة آرائهم في الحلقة الجاية', done: false }
+        ],
+        podcastSteps: saved?.podcastSteps || [
+          { id: 'p1', day: 'اليوم 1', title: 'تحديد اسم البودكاست وهوية "عالمك الخاص"', detail: 'اختاري اسم دافي يعبر عن الحياة وتطوير الذات وتفريغ الأفكار.', done: false },
+          { id: 'p2', day: 'اليوم 2', title: 'كتابة سكريبت بسيط للحلقة الأولى (7–10 دقايق)', detail: 'مقدمة دافية + فكرة رئيسية من القلب + رسالة تشجيع في الآخر.', done: false },
+          { id: 'p3', day: 'اليوم 3', title: 'تسجيل الحلقة بالموبايل وتجربة المونتاج الخفيف', detail: 'سجلي في مكان هادي وقصي السكتات الطويلة.', done: false }
+        ],
+        socialIdeas: [
+          { cat: 'ترند تصوير 🎥', format: 'فيديو / Reel', title: 'ترند "يوم في حياة دكتورة بتحب الحياة"', caption: 'بين الشغل والمذاكرة والمناظير.. دايماً في وقت لكوباية قهوة ونفَس هادي ☕🩺 #طبيبة #روتين #حياة' },
+          { cat: 'ترند تصوير 📸', format: 'صورة / Carousel', title: 'Flatlay مكتبي: كتاب طبي + كوباية قهوة + سكتش رسم', caption: 'توازن غريب ولطيف بين العلم والفن.. إيه أكتر حاجة بتفصلكم بعد يوم طويل؟ 🎨📚' },
+          { cat: 'طب وفكاهة 😂', format: 'ستوري / بوست', title: 'معلومة طبية بضحكة (خرافة vs حقيقة)', caption: 'لما حد يقولك "اشرب مية ساقعة بعد الأكل بتجمد الدهون".. المعدة: أنا ماليش دعوة بالكلام ده يا فندم 😂🩺' },
+          { cat: 'حياة وتفاؤل ☀️', format: 'ستوري تفاعلية', title: 'سؤال مسائي للمتابعين + اقتباس دافي', caption: 'خطوة صغيرة النهارده أحسن من انتظار الكمال بكرة ✨ قولولي حاجة واحدة حلوة حصلتلكم النهارده؟' }
+        ],
+        workouts: saved?.workouts || [
+          { id: 'w1', day: 'السبت', focus: 'إحماء وحرق خفيف', detail: 'مشي في المكان 5 دقايق + 15 سكوات + 20 ثانية بلانك', duration: '15 دقيقة', done: false },
+          { id: 'w2', day: 'الأحد', focus: 'تقوية الجزء العلوي والكور', detail: 'ضغط على الحيط 12 عدة × 3 + تمرين الكوبري 15 عدة × 3', duration: '15 دقيقة', done: false },
+          { id: 'w3', day: 'الاتنين', focus: 'مرونة واسترتشنج', detail: 'إطالة للرقبة والضهر والأكتاف + تنفس عميق لتقليل التوتر', duration: '12 دقيقة', done: false },
+          { id: 'w4', day: 'التلات', focus: 'كامل الجسم بدون آلات', detail: 'Jumping Jacks خفيف + لانجز 10 لكل رجل + بلانك 30 ثانية', duration: '20 دقيقة', done: false }
+        ],
+        visionGoals: saved?.visionGoals || [
+          { id: 'v1', title: 'إتقان تخصص GIT, Liver & Endoscopy وثقة كاملة في الشغل', category: 'طب وتخصص 🩺', timeframe: 'خلال 6 شهور', affirmation: 'كل حالة بتعلمني وكل صفحة بتقربني أكون دكتورة أشطر.', achieved: false },
+          { id: 'v2', title: 'إطلاق البودكاست الخاص بيا عن الحياة وتطوير الذات', category: 'بودكاست ومحتوى 🎙️', timeframe: 'خلال شهر', affirmation: 'صوتي وأفكاري بيوصلوا للقلوب بصدق.', achieved: false },
+          { id: 'v3', title: 'الاستمرار على تمارين البيت وتطوير موهبة الرسم', category: 'فن وهواية 🎨', timeframe: 'عادة مستمرة', affirmation: 'صحتي وإبداعي أولوية في حياتي.', achieved: false }
+        ],
+        doodleIdeaIndex: 0,
+        doodleIdeas: [
+          { title: 'دمج زهور نباتية مع أشكال هندسية (Botanical + Sacred Geometry)', detail: 'ابدأي بمثلث أو دائرة في النص وطلعي منها ورق شجر وورد دودلنج متشابك حوالين الإطار.' },
+          { title: 'دمج مايك بودكاست مع أمواج ومجرات (Podcast + Cosmic Doodle)', detail: 'ارسمي مايك بسيط في المنتصف وخلي موجات الصوت تتحول لنجوم وكواكب وخطوط متموجة.' },
+          { title: 'دمج فنجان قهوة مع خريطة مدينة أو سحاب (Coffee + Dreamscape)', detail: 'الدخان اللي طالع من الفنجان يتحول لبيوت صغيرة أو عصافير وخطوط دودلنج حرة.' },
+          { title: 'دمج ماندالا مع تفاصيل طبية لطيفة (Mandala + Heartbeat Line)', detail: 'خط نبض قلب يتحول في نص الصفحة لنقشة ماندالا دافية ومليانة تفاصيل.' }
+        ],
+        doodleCheers: [
+          'إيدك ليها بصمة مميزة في الدودلنج! مش مهم النتيجة تطلع مثالية، المهم متعة الخطوط وهي بتتجمع ✨',
+          'ربع ساعة دودلنج كفيلة تفصل دماغك من ضغط اليوم كله. هاتي القلم وابدأي بأول خط! 🎨💜',
+          'دمجك للتصاميم مع بعض بيطلع أفكار محدش غيرك يقدر يتخيلها—كمّلي وضيفي رسمتك للألبوم!'
+        ],
+        drawingAlbum: saved?.drawingAlbum || [],
+        weeklyPicks: [
+          { type: '🎧 بودكاست', title: 'بودكاست فنجان / أباجورة', source: 'Apple Podcasts', url: 'https://podcasts.apple.com/', note: 'حلقات ملهمة في الثقافة والحياة وتطوير الفكر.' },
+          { type: '📚 كتاب أونلاين', title: 'مكتبة هنداوي للكتب المجانية', source: 'مؤسسة هنداوي', url: 'https://www.hindawi.org/books/', note: 'كتب عربية وأدبية وعلمية مجانية أونلاين.' },
+          { type: '🎬 فيلم الأسبوع', title: 'The Secret Life of Walter Mitty', source: 'IMDb', url: 'https://www.imdb.com/title/tt0359950/', note: 'فيلم مبهج بيشجع على الخروج من الروتين.' },
+          { type: '📺 مسلسل الأسبوع', title: 'Anne with an E', source: 'IMDb', url: 'https://www.imdb.com/title/tt5421602/', note: 'دراما دافية عن الشغف والتعبير عن النفس.' }
+        ],
+        growthCards: [
+          { tag: '🌍 وسّعي مداركك', title: 'تأثير الذروة والنهاية (Peak-End Rule)', desc: 'العقل البشري بيفتكر اللحظات الأقوى عاطفياً ونهاية التجربة أكتر من باقي التفاصيل—مفيد جداً في شغلك مع المرضى وفي البودكاست بتاعك!' },
+          { tag: '✨ كاريزما وشخصية', title: 'قاعدة الـ 70/30 في الاستماع الفعّال', desc: 'الناس بتنجذب للي بيسمع باهتمام. سيبي اللي قدامك يكمل فكرته 70% من الوقت واسألي سؤال مفتوح يبين تركيزك.' }
+        ],
+        activities: [
+          { id: 'a1', title: 'تمشية 20 دقيقة مع بودكاست لطيف', desc: 'بتجدد الطاقة وتفصل دماغك من ضغط الشغل.', duration: 20, durationLabel: '20 دقيقة', place: 'برة / كافيه', mood: 'محتاجة أفصل', category: 'صحة وراحة' },
+          { id: 'a2', title: 'مذاكرة 15 دقيقة تريكات مناظير (ESGE)', desc: 'جرعة سريعة تثبت معلومة عملية في وقت فراغك.', duration: 15, durationLabel: '15 دقيقة', place: 'في الشغل', mood: 'شغل وتطوير', category: 'شغل' },
+          { id: 'a3', title: 'تمرين رسم سكتش سريع (15 دقيقة)', desc: 'تنشيط الإبداع وإفراغ المشاعر بالخطوط والألوان.', duration: 15, durationLabel: '15 دقيقة', place: 'في البيت', mood: 'في البيت', category: 'شخصي' },
+          { id: 'a4', title: 'استماع لكتاب صوتي أو حلقة بودكاست', desc: 'استغلال ممتاز لوقت الطريق من غير إجهاد للعين.', duration: 25, durationLabel: '25 دقيقة', place: 'في المواصلات', mood: 'محتاجة أفصل', category: 'صحة وراحة' }
+        ],
+        messages: [
+          {
+            id: 'm1',
+            isUser: false,
+            mode: 'assistant',
+            text: 'أهلاً بيكي يا دكتورة! 🌸 أنا نورا. ضفتلك جوا تبويب "مشاريعي" جدول مذاكرة GIT, Liver & Endoscopy بتريكات الشغل ومصادر الكتب والفيديوهات، وكمان خطة «البودكاست» بمواضيع يومية وخطوات الانتشار، وقسم «ترندات وبوستات» السوشيال ميديا!',
+            sources: []
+          }
+        ]
+      };
+
+      const quickPromptsByMode = {
+        assistant: [
+          'اديني تريكة شغل في Upper GI Bleeding',
+          'اقترحيلي موضوع حلقة بودكاست النهارده',
+          'اديني فكرة ريل أو ستوري للنهارده',
+          'إزاي أطور شخصيتي والكاريزما؟'
+        ],
+        bestie: [
+          'تعبانة من الشغل والمذاكرة أوي',
+          'متحمسة للبودكاست بس خايفة أبدأ',
+          'شجعيني بكلمتين حلوين'
+        ],
+        therapist: [
+          'حاسة بقلق وتفكير زيادة مش بيقف',
+          'مضغوطة ومش عارفة أفصل دماغي',
+          'إزاي أتعامل مع الضغط النفسي بهدوء؟'
+        ]
+      };
+
+      const el = {
+        avatarBadge: document.getElementById('avatarBadge'),
+        modeSubtitle: document.getElementById('modeSubtitle'),
+        modeToggleBtn: document.getElementById('modeToggleBtn'),
+        modeIcon: document.getElementById('modeIcon'),
+        modeLabel: document.getElementById('modeLabel'),
+        modeBanner: document.getElementById('modeBanner'),
+        modeBannerText: document.getElementById('modeBannerText'),
+        connectionBadge: document.getElementById('connectionBadge'),
+        liveVoiceBtn: document.getElementById('liveVoiceBtn'),
+        ttsToggleBtn: document.getElementById('ttsToggleBtn'),
+        chatMessages: document.getElementById('chatMessages'),
+        quickPrompts: document.getElementById('quickPrompts'),
+        chatForm: document.getElementById('chatForm'),
+        chatInput: document.getElementById('chatInput'),
+        sendBtn: document.getElementById('sendBtn'),
+        scheduleStats: document.getElementById('scheduleStats'),
+        scheduleProgress: document.getElementById('scheduleProgress'),
+        scheduleFilters: document.getElementById('scheduleFilters'),
+        taskList: document.getElementById('taskList'),
+        workoutList: document.getElementById('workoutList'),
+        freeTimeSelect: document.getElementById('freeTimeSelect'),
+        placeSelect: document.getElementById('placeSelect'),
+        moodFilters: document.getElementById('moodFilters'),
+        activityList: document.getElementById('activityList'),
+        weeklyPicksList: document.getElementById('weeklyPicksList'),
+        growthList: document.getElementById('growthList'),
+        habitStats: document.getElementById('habitStats'),
+        habitProgress: document.getElementById('habitProgress'),
+        habitList: document.getElementById('habitList'),
+        studyStats: document.getElementById('studyStats'),
+        studyProgress: document.getElementById('studyProgress'),
+        studyList: document.getElementById('studyList'),
+        podcastPlanList: document.getElementById('podcastPlanList'),
+        socialList: document.getElementById('socialList'),
+        drawingList: document.getElementById('drawingList'),
+        visionGrid: document.getElementById('visionGrid'),
+        pendingBadge: document.getElementById('pendingBadge'),
+        toast: document.getElementById('toast'),
+        wakeLockOverlay: document.getElementById('wakeLockOverlay'),
+        voiceCallOverlay: document.getElementById('voiceCallOverlay'),
+        voicePulse: document.getElementById('voicePulse'),
+        voiceStatusText: document.getElementById('voiceStatusText'),
+        voiceTranscriptBox: document.getElementById('voiceTranscriptBox'),
+        micTalkBtn: document.getElementById('micTalkBtn'),
+        micBtnLabel: document.getElementById('micBtnLabel'),
+        voiceFallbackInput: document.getElementById('voiceFallbackInput'),
+        morningModal: document.getElementById('morningModal'),
+        morningMessageText: document.getElementById('morningMessageText'),
+        eveningModal: document.getElementById('eveningModal'),
+        eveningPos: document.getElementById('eveningPos'),
+        eveningNeg: document.getElementById('eveningNeg'),
+        eveningReportBox: document.getElementById('eveningReportBox'),
+        addTaskModal: document.getElementById('addTaskModal'),
+        newTaskTitle: document.getElementById('newTaskTitle'),
+        newTaskTime: document.getElementById('newTaskTime'),
+        newTaskCategory: document.getElementById('newTaskCategory'),
+        addHabitModal: document.getElementById('addHabitModal'),
+        newHabitTitle: document.getElementById('newHabitTitle'),
+        addVisionModal: document.getElementById('addVisionModal'),
+        newVisionTitle: document.getElementById('newVisionTitle'),
+        newVisionCategory: document.getElementById('newVisionCategory'),
+        newVisionTimeframe: document.getElementById('newVisionTimeframe'),
+        newVisionAffirmation: document.getElementById('newVisionAffirmation'),
+        settingsModal: document.getElementById('settingsModal'),
+        apiKeyInput: document.getElementById('apiKeyInput')
+      };
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.remove('hidden');
+        clearTimeout(el.toast._timer);
+        el.toast._timer = setTimeout(() => el.toast.classList.add('hidden'), 2400);
+      }
+
+      function speakArabic(text) {
+        if (!state.ttsEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ar-EG';
+          utter.rate = 1.0;
+          const voices = window.speechSynthesis.getVoices();
+          const arVoice = voices.find(v => v.lang && v.lang.startsWith('ar'));
+          if (arVoice) utter.voice = arVoice;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function copyText(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الكابشن 📋')).catch(() => fallbackCopy(txt));
+        } else {
+          fallbackCopy(txt);
+        }
+      }
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('تم نسخ الكابشن 📋'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function renderTheme() {
+        const m = state.mode;
+        const cfg = {
+          assistant: { bg: 'bg-teal-700', chip: 'bg-teal-50 text-teal-800 border-teal-200', banner: 'bg-teal-50/70 text-teal-800 border-teal-100', icon: '📋', label: 'مود المساعدة', sub: 'تنظيم يومك، شغلك، ومذاكرة التخصص', bText: 'جاهزة أرتبلك يومك ومذاكرة التخصص', ph: 'اسألي نورا أو رتبي جدولك...' },
+          bestie: { bg: 'bg-violet-600', chip: 'bg-violet-50 text-violet-800 border-violet-200', banner: 'bg-violet-50/80 text-violet-800 border-violet-100', icon: '💜', label: 'مود الصديقة', sub: 'فضفضة، محادثة صوتية، ورأي من القلب', bText: 'احكيلي كل اللي في قلبك 💜', ph: 'فضفضي واحكيلي اللي مضايقك...' },
+          therapist: { bg: 'bg-cyan-700', chip: 'bg-cyan-50 text-cyan-800 border-cyan-200', banner: 'bg-cyan-50/80 text-cyan-900 border-cyan-100', icon: '🧠', label: 'الطبيبة النفسية', sub: 'مساحة آمنة للدعم النفسي وتهدئة الأفكار', bText: 'مساحة هادية وآمنة لمشاعرك (للدعم اليومي)', ph: 'احكيلي حاسة بإيه دلوقتي...' }
+        }[m];
+
+        el.avatarBadge.className = `w-10 h-10 rounded-2xl text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0 mode-transition ${cfg.bg}`;
+        el.modeSubtitle.textContent = cfg.sub;
+        el.modeIcon.textContent = cfg.icon;
+        el.modeLabel.textContent = cfg.label;
+        el.modeToggleBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 border hover:opacity-90 mode-transition ${cfg.chip}`;
+        el.modeBanner.className = `px-3.5 py-2 text-xs font-semibold border-b flex items-center justify-between gap-2 mode-transition ${cfg.banner}`;
+        el.modeBannerText.textContent = cfg.bText;
+        el.connectionBadge.textContent = state.apiKey ? 'متصلة بالإنترنت 🌐' : 'تجربة ذكية';
+        el.liveVoiceBtn.classList.toggle('hidden', m === 'assistant');
+        el.ttsToggleBtn.textContent = state.ttsEnabled ? '🔊 صوت' : '🔇 صامت';
+        el.sendBtn.className = `w-10 h-10 rounded-full text-white flex items-center justify-center hover:opacity-90 shrink-0 mode-transition ${cfg.bg}`;
+        el.chatInput.placeholder = cfg.ph;
+      }
+
+      function renderChat() {
+        el.chatMessages.innerHTML = '';
+        state.messages.forEach(m => {
+          const wrap = document.createElement('div');
+          wrap.className = `flex ${m.isUser ? 'justify-start' : 'justify-end'}`;
+          const bubble = document.createElement('div');
+          const userBg = m.mode === 'bestie' ? 'bg-violet-600 text-white' : (m.mode === 'therapist' ? 'bg-cyan-700 text-white' : 'bg-teal-700 text-white');
+          bubble.className = `max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-xs ${m.isUser ? userBg + ' rounded-tr-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-tl-sm'}`;
+          const textEl = document.createElement('p');
+          textEl.className = 'whitespace-pre-line';
+          textEl.textContent = m.text;
+          bubble.appendChild(textEl);
+
+          if (m.sources && m.sources.length > 0) {
+            const srcBox = document.createElement('div');
+            srcBox.className = 'mt-2 pt-2 border-t border-slate-100 space-y-1';
+            m.sources.forEach(s => {
+              const link = document.createElement('a');
+              link.href = s.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+              link.className = 'block text-xs text-teal-700 hover:underline truncate';
+              link.textContent = `🔗 ${s.title}`;
+              srcBox.appendChild(link);
+            });
+            bubble.appendChild(srcBox);
+          }
+          wrap.appendChild(bubble);
+          el.chatMessages.appendChild(wrap);
+        });
+
+        if (state.isTyping) {
+          const typing = document.createElement('div');
+          typing.className = 'flex justify-end';
+          typing.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl px-4 py-2 text-xs text-slate-500">نورا بتفكر... ✨</div>`;
+          el.chatMessages.appendChild(typing);
+        }
+        el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+        el.quickPrompts.innerHTML = '';
+        quickPromptsByMode[state.mode].forEach(promptText => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold whitespace-nowrap shrink-0';
+          btn.textContent = promptText;
+          btn.addEventListener('click', () => handleSend(promptText));
+          el.quickPrompts.appendChild(btn);
+        });
+      }
+
+      function renderSchedule() {
+        const total = state.tasks.length;
+        const doneCount = state.tasks.filter(t => t.done).length;
+        const pending = total - doneCount;
+        el.scheduleStats.textContent = `${doneCount} من ${total} مهام خلصت`;
+        el.scheduleProgress.style.width = total ? `${Math.round((doneCount / total) * 100)}%` : '0%';
+        el.pendingBadge.textContent = pending;
+        el.pendingBadge.classList.toggle('hidden', pending === 0);
+
+        const cats = ['الكل', 'شغل', 'شخصي', 'صحة وراحة'];
+        el.scheduleFilters.innerHTML = '';
+        cats.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = state.taskFilter === c;
+          btn.className = `px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${active ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-600'}`;
+          btn.textContent = c;
+          btn.addEventListener('click', () => { state.taskFilter = c; renderSchedule(); });
+          el.scheduleFilters.appendChild(btn);
+        });
+
+        const filtered = state.taskFilter === 'الكل' ? state.tasks : state.tasks.filter(t => t.category === state.taskFilter);
+        el.taskList.innerHTML = '';
+        filtered.forEach(task => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-3 flex items-center gap-3 shadow-2xs';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = task.done;
+          cb.className = 'w-5 h-5 accent-teal-700 rounded cursor-pointer shrink-0';
+          cb.addEventListener('change', () => { task.done = cb.checked; persistState(); renderSchedule(); });
+          const info = document.createElement('div');
+          info.className = 'flex-1 min-w-0';
+          info.innerHTML = `<p class="text-sm font-bold ${task.done ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${task.title}</p><p class="text-xs text-slate-500 mt-0.5">${task.time} • ${task.category}</p>`;
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'p-1.5 text-slate-400 hover:text-rose-600 rounded-lg'; del.textContent = '🗑️';
+          del.addEventListener('click', () => { state.tasks = state.tasks.filter(t => t.id !== task.id); persistState(); renderSchedule(); });
+          card.append(cb, info, del);
+          el.taskList.appendChild(card);
+        });
+
+        el.workoutList.innerHTML = '';
+        state.workouts.forEach(w => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-3.5 flex items-start gap-3';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = w.done; cb.className = 'w-5 h-5 accent-teal-700 rounded mt-1 shrink-0';
+          cb.addEventListener('change', () => { w.done = cb.checked; persistState(); renderSchedule(); });
+          const info = document.createElement('div');
+          info.className = 'flex-1';
+          info.innerHTML = `<div class="flex justify-between"><span class="text-xs font-extrabold text-teal-700">${w.day} • ${w.focus}</span><span class="text-[11px] text-slate-400">⏱ ${w.duration}</span></div><p class="text-xs text-slate-700 mt-1 leading-relaxed">${w.detail}</p>`;
+          card.append(cb, info);
+          el.workoutList.appendChild(card);
+        });
+      }
+
+      function renderActivities() {
+        const moods = ['الكل', 'محتاجة أفصل', 'شغل وتطوير', 'في البيت'];
+        el.moodFilters.innerHTML = '';
+        moods.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = state.moodFilter === m;
+          btn.className = `px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${active ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-600'}`;
+          btn.textContent = m;
+          btn.addEventListener('click', () => { state.moodFilter = m; renderActivities(); });
+          el.moodFilters.appendChild(btn);
+        });
+
+        const maxDur = parseInt(el.freeTimeSelect.value, 10);
+        const place = el.placeSelect.value;
+        const list = state.activities.filter(a => (state.moodFilter === 'الكل' || a.mood === state.moodFilter) && a.duration <= maxDur && (place === 'الكل' || a.place === place));
+
+        el.activityList.innerHTML = '';
+        list.forEach(act => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-4 space-y-2';
+          card.innerHTML = `<div class="flex justify-between"><span class="px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[11px] font-bold">${act.mood}</span><span class="text-xs text-slate-400">📍 ${act.place} • ⏱ ${act.durationLabel}</span></div><h3 class="font-extrabold text-sm text-slate-900">${act.title}</h3><p class="text-xs text-slate-600">${act.desc}</p>`;
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'w-full py-2 rounded-xl bg-slate-100 hover:bg-teal-700 hover:text-white text-slate-800 text-xs font-bold transition-colors';
+          addBtn.textContent = '+ ضيفي النشاط لجدولي';
+          addBtn.addEventListener('click', () => {
+            state.tasks.push({ id: 't_' + Date.now(), title: act.title, time: 'وقت فراغ اليوم', category: act.category, done: false });
+            persistState(); renderSchedule(); showToast('اتضاف لجدولك اليومي!');
+          });
+          card.appendChild(addBtn);
+          el.activityList.appendChild(card);
+        });
+
+        el.weeklyPicksList.innerHTML = '';
+        state.weeklyPicks.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-4 space-y-1.5';
+          card.innerHTML = `<span class="text-xs font-extrabold text-indigo-700">${p.type}</span><h3 class="font-extrabold text-sm text-slate-900">${p.title}</h3><p class="text-xs text-slate-600">${p.note}</p><a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-teal-700 hover:underline pt-1">🔗 المصدر: ${p.source}</a>`;
+          el.weeklyPicksList.appendChild(card);
+        });
+
+        el.growthList.innerHTML = '';
+        state.growthCards.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-4 space-y-1.5';
+          card.innerHTML = `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold">${g.tag}</span><h3 class="font-extrabold text-sm text-slate-900">${g.title}</h3><p class="text-xs text-slate-600 leading-relaxed">${g.desc}</p>`;
+          el.growthList.appendChild(card);
+        });
+      }
+
+      function renderHabitsAndProjects() {
+        const total = state.habits.length;
+        const doneCount = state.habits.filter(h => h.done).length;
+        el.habitStats.textContent = `${doneCount} من ${total} عادات النهارده`;
+        el.habitProgress.style.width = total ? `${Math.round((doneCount / total) * 100)}%` : '0%';
+
+        el.habitList.innerHTML = '';
+        state.habits.forEach(habit => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = habit.done; cb.className = 'w-5 h-5 accent-emerald-600 rounded shrink-0';
+          cb.addEventListener('change', () => {
+            habit.done = cb.checked;
+            habit.streak = cb.checked ? habit.streak + 1 : Math.max(0, habit.streak - 1);
+            persistState(); renderHabitsAndProjects();
+          });
+          const info = document.createElement('div');
+          info.className = 'flex-1';
+          info.innerHTML = `<p class="text-sm font-bold ${habit.done ? 'line-through text-slate-400' : 'text-slate-800'}">${habit.title}</p><p class="text-xs text-emerald-700 font-semibold">سلسلة الالتزام: ${habit.streak} أيام 🔥</p>`;
+          card.append(cb, info);
+          el.habitList.appendChild(card);
+        });
+
+        // GIT, Liver & Endoscopy Study Tracker
+        const sTotal = state.studyTopics.length;
+        const sDone = state.studyTopics.filter(s => s.done).length;
+        el.studyStats.textContent = `${sDone} من ${sTotal} مواضيع جاهزة`;
+        el.studyProgress.style.width = sTotal ? `${Math.round((sDone / sTotal) * 100)}%` : '0%';
+        el.studyList.innerHTML = '';
+        state.studyTopics.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[10px] font-bold">${s.module}</span>
+                <h3 class="font-extrabold text-sm text-slate-900 mt-1 ${s.done ? 'line-through text-slate-400' : ''}">${s.title}</h3>
+              </div>
+              <input type="checkbox" ${s.done ? 'checked' : ''} class="w-5 h-5 accent-teal-700 rounded study-cb shrink-0 mt-1" />
+            </div>
+            <p class="text-xs text-amber-900 bg-amber-50/70 border border-amber-100 rounded-xl p-2.5 leading-relaxed">💡 ${s.tricks}</p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+              <a href="${s.bookUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline">📖 ${s.book}</a>
+              <a href="${s.videoUrl}" target="_blank" rel="noopener noreferrer" class="text-rose-700 hover:underline">▶️ ${s.videoName}</a>
+            </div>
+          `;
+          card.querySelector('.study-cb').addEventListener('change', (e) => { s.done = e.target.checked; persistState(); renderHabitsAndProjects(); });
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'w-full py-1.5 rounded-xl bg-slate-100 hover:bg-teal-700 hover:text-white text-xs font-bold transition-colors';
+          addBtn.textContent = '+ ضيفي جلسة مذاكرة لجدولي';
+          addBtn.addEventListener('click', () => {
+            state.tasks.push({ id: 't_' + Date.now(), title: `مذاكرة: ${s.title}`, time: 'اليوم', category: 'شغل', done: false });
+            persistState(); renderSchedule(); showToast('اتضافت جلسة المذاكرة لجدولك!');
+          });
+          card.appendChild(addBtn);
+          el.studyList.appendChild(card);
+        });
+
+        // Podcast Daily Topic + Growth + Steps
+        el.podcastPlanList.innerHTML = '';
+        const idea = state.podcastIdeas[state.podcastIdeaIndex % state.podcastIdeas.length];
+        const ideaCard = document.createElement('div');
+        ideaCard.className = 'bg-gradient-to-br from-violet-50 via-white to-rose-50 border border-violet-200 rounded-2xl p-4 space-y-2';
+        ideaCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-violet-700">🎙️ موضوع حلقة النهارده</span>
+            <button id="nextPodcastIdeaBtn" type="button" class="px-2.5 py-1 rounded-full bg-white border border-violet-200 text-[11px] font-bold text-violet-700">🔄 اقتراح تاني</button>
+          </div>
+          <h3 class="font-extrabold text-sm text-slate-900">${idea.title}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">${idea.angle}</p>
+          <a href="${idea.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-teal-700 hover:underline">🔗 مصدر للتحضير: ${idea.sourceTitle}</a>
+        `;
+        ideaCard.querySelector('#nextPodcastIdeaBtn').addEventListener('click', () => {
+          state.podcastIdeaIndex = (state.podcastIdeaIndex + 1) % state.podcastIdeas.length;
+          renderHabitsAndProjects();
+        });
+        el.podcastPlanList.appendChild(ideaCard);
+
+        const gTitle = document.createElement('h3');
+        gTitle.className = 'font-extrabold text-xs text-slate-700 pt-1';
+        gTitle.textContent = '🚀 خطوات انتشار ونجاح البودكاست بصورة عالية:';
+        el.podcastPlanList.appendChild(gTitle);
+
+        state.podcastGrowth.forEach(pg => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-3 flex items-center gap-2.5';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = pg.done; cb.className = 'w-4 h-4 accent-violet-600 rounded shrink-0';
+          cb.addEventListener('change', () => { pg.done = cb.checked; persistState(); });
+          const lbl = document.createElement('span');
+          lbl.className = `text-xs font-semibold ${pg.done ? 'line-through text-slate-400' : 'text-slate-800'}`;
+          lbl.textContent = pg.title;
+          card.append(cb, lbl);
+          el.podcastPlanList.appendChild(card);
+        });
+
+        const rTitle = document.createElement('h3');
+        rTitle.className = 'font-extrabold text-xs text-slate-700 pt-1';
+        rTitle.textContent = '📅 خطوات الإطلاق اليومية:';
+        el.podcastPlanList.appendChild(rTitle);
+
+        state.podcastSteps.forEach(step => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = step.done; cb.className = 'w-4 h-4 accent-violet-600 rounded mt-1 shrink-0';
+          cb.addEventListener('change', () => { step.done = cb.checked; persistState(); });
+          const info = document.createElement('div');
+          info.innerHTML = `<span class="text-[11px] font-extrabold text-violet-700">${step.day}</span><h4 class="text-xs font-bold text-slate-900">${step.title}</h4><p class="text-[11px] text-slate-600">${step.detail}</p>`;
+          card.append(cb, info);
+          el.podcastPlanList.appendChild(card);
+        });
+
+        // Social Media Trends & Daily Posts
+        el.socialList.innerHTML = '';
+        state.socialIdeas.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-slate-200 rounded-2xl p-4 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold">${item.cat}</span>
+              <span class="text-[11px] text-slate-400 font-semibold">${item.format}</span>
+            </div>
+            <h3 class="font-extrabold text-sm text-slate-900">${item.title}</h3>
+            <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl leading-relaxed">${item.caption}</p>
+          `;
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'w-full py-1.5 rounded-xl bg-slate-100 hover:bg-amber-600 hover:text-white text-xs font-bold transition-colors';
+          copyBtn.textContent = '📋 نسخ الكابشن جاهز للنشر';
+          copyBtn.addEventListener('click', () => copyText(item.caption));
+          card.appendChild(copyBtn);
+          el.socialList.appendChild(card);
+        });
+
+        // Doodling & Design-Merging Ideas + Encouragement + Album
+        el.drawingList.innerHTML = '';
+        const cheerText = state.doodleCheers[state.doodleIdeaIndex % state.doodleCheers.length];
+        const cheerCard = document.createElement('div');
+        cheerCard.className = 'bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200 rounded-2xl p-3.5 space-y-2';
+        cheerCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-rose-700">💖 رسالة تشجيع ليكي</span>
+            <button id="newCheerBtn" type="button" class="text-[11px] font-bold text-rose-600 hover:underline">✨ شجعيني تاني</button>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">${cheerText}</p>
+        `;
+        cheerCard.querySelector('#newCheerBtn').addEventListener('click', () => {
+          state.doodleIdeaIndex = (state.doodleIdeaIndex + 1) % state.doodleIdeas.length;
+          renderHabitsAndProjects();
+        });
+        el.drawingList.appendChild(cheerCard);
+
+        const dIdea = state.doodleIdeas[state.doodleIdeaIndex % state.doodleIdeas.length];
+        const ideaBox = document.createElement('div');
+        ideaBox.className = 'bg-white border border-slate-200 rounded-2xl p-4 space-y-2';
+        ideaBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[11px] font-bold">🎨 فكرة دودلنج ودمج النهارده</span>
+            <button id="nextDoodleBtn" type="button" class="text-[11px] font-bold text-violet-700 hover:underline">🔄 فكرة تانية</button>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">${dIdea.title}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">${dIdea.detail}</p>
+          <button id="addDoodleTaskBtn" type="button" class="w-full py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">+ ضيفي وقت الدودلنج لجدولي</button>
+        `;
+        ideaBox.querySelector('#nextDoodleBtn').addEventListener('click', () => {
+          state.doodleIdeaIndex = (state.doodleIdeaIndex + 1) % state.doodleIdeas.length;
+          renderHabitsAndProjects();
+        });
+        ideaBox.querySelector('#addDoodleTaskBtn').addEventListener('click', () => {
+          state.tasks.push({ id: 't_' + Date.now(), title: 'دودلنج: ' + dIdea.title, time: 'وقت الهواية', category: 'شخصي', done: false });
+          persistState(); renderSchedule(); showToast('اتضاف وقت الدودلنج لجدولك!');
+        });
+        el.drawingList.appendChild(ideaBox);
+
+        // Drawing Album Section
+        const albumHeader = document.createElement('div');
+        albumHeader.className = 'bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2.5';
+        albumHeader.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">🖼️ ألبوم رسوماتي (${state.drawingAlbum.length})</h3>
+              <p class="text-[11px] text-slate-500">ارفعي صور الدودلنج ودمج التصاميم بتاعتك هنا</p>
+            </div>
+            <label class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer hover:bg-rose-700">
+              + أضيفي رسمة
+              <input id="albumUploadInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <input id="albumCaptionInput" type="text" placeholder="اسم الرسمة أو فكرتها (اختياري)..." class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-rose-400" />
+        `;
+        albumHeader.querySelector('#albumUploadInput').addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const cap = albumHeader.querySelector('#albumCaptionInput').value.trim() || file.name.replace(/\.[^.]+$/, '');
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.drawingAlbum.unshift({ id: 'art_' + Date.now(), title: cap, date: new Date().toLocaleDateString('ar-EG'), dataUrl: reader.result });
+            persistState(); renderHabitsAndProjects(); showToast('اتحفظت رسمتك في الألبوم! 🎨');
+          };
+          reader.readAsDataURL(file);
+        });
+        el.drawingList.appendChild(albumHeader);
+
+        if (state.drawingAlbum.length === 0) {
+          const emptyAlbum = document.createElement('div');
+          emptyAlbum.className = 'text-center py-6 bg-white/60 border border-dashed border-slate-300 rounded-2xl text-xs text-slate-500';
+          emptyAlbum.textContent = 'ألبومك لسه مستني أول رسمة دودلنج من إيدك ✏️✨';
+          el.drawingList.appendChild(emptyAlbum);
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 gap-2.5';
+          state.drawingAlbum.forEach(art => {
+            const tile = document.createElement('div');
+            tile.className = 'bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs';
+            tile.innerHTML = `
+              <img src="${art.dataUrl}" alt="${art.title}" class="w-full h-28 object-cover" />
+              <div class="p-2 flex items-center justify-between gap-1">
+                <div class="min-w-0">
+                  <p class="text-[11px] font-bold text-slate-800 truncate">${art.title}</p>
+                  <p class="text-[10px] text-slate-400">${art.date}</p>
+                </div>
+                <button type="button" class="del-art text-xs text-slate-400 hover:text-rose-600">🗑️</button>
+              </div>
+            `;
+            tile.querySelector('.del-art').addEventListener('click', () => {
+              state.drawingAlbum = state.drawingAlbum.filter(x => x.id !== art.id);
+              persistState(); renderHabitsAndProjects();
+            });
+            grid.appendChild(tile);
+          });
+          el.drawingList.appendChild(grid);
+        }
+      }
+
+      function renderVisionBoard() {
+        el.visionGrid.innerHTML = '';
+        state.visionGoals.forEach(v => {
+          const card = document.createElement('div');
+          card.className = `rounded-2xl p-4 border shadow-2xs space-y-2 ${v.achieved ? 'bg-emerald-50/70 border-emerald-200' : 'bg-gradient-to-br from-rose-50/70 via-white to-amber-50/60 border-rose-100'}`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-rose-700 text-[11px] font-bold border border-rose-100">${v.category}</span>
+              <span class="text-[11px] text-slate-500 font-semibold">🗓️ ${v.timeframe}</span>
+            </div>
+            <h3 class="font-extrabold text-sm text-slate-900">${v.title}</h3>
+            <p class="text-xs text-slate-600 italic">"${v.affirmation}"</p>
+            <div class="flex justify-between items-center pt-1">
+              <button type="button" class="toggle-v px-3 py-1 rounded-full text-xs font-bold ${v.achieved ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">${v.achieved ? '✅ اتحقق!' : 'لسه شغالة عليه'}</button>
+              <button type="button" class="del-v text-xs text-slate-400 hover:text-rose-600">حذف</button>
+            </div>
+          `;
+          card.querySelector('.toggle-v').addEventListener('click', () => { v.achieved = !v.achieved; persistState(); renderVisionBoard(); });
+          card.querySelector('.del-v').addEventListener('click', () => { state.visionGoals = state.visionGoals.filter(x => x.id !== v.id); persistState(); renderVisionBoard(); });
+          el.visionGrid.appendChild(card);
+        });
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        ['chat', 'schedule', 'activities', 'habits', 'vision'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+          document.getElementById(`tab-${t}`).classList.toggle('flex', t === tabName);
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle('text-teal-700', active);
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('text-slate-500', !active);
+        });
+      }
+
+      function buildMorningMessage() {
+        const pending = state.tasks.filter(t => !t.done);
+        const brief = pending.length === 0 ? 'جدولك فاضي النهارده—فرصة حلوة تريحي!' : pending.slice(0, 4).map((t, i) => `${i + 1}. ${t.title} (${t.time})`).join('\n');
+        return `صباح الفل والتفاؤل يا دكتورة ☀️\nكل خطوة صغيرة بتقربك من أحلامك. انتي قدها النهارده!\n\n📋 موجز أعمالك:\n${brief}`;
+      }
+
+      async function generateReply(userText) {
+        if (userText.includes('ضيفي') || userText.includes('اجتماع')) {
+          const cleanTitle = userText.replace(/ضيفي|حطي في جدولي/g, '').trim() || 'مهمة جديدة';
+          state.tasks.push({ id: 't_' + Date.now(), title: cleanTitle, time: 'اليوم', category: 'شغل', done: false });
+          persistState(); renderSchedule();
+          return { text: `تمام يا ستي، ضفتلك "${cleanTitle}" في جدولك اليومي!`, sources: [] };
+        }
+
+        if (state.apiKey) {
+          try {
+            const sysMap = {
+              assistant: 'إنتي نورا، مساعدة شخصية مصرية لطبيبة جهاز هضمي وكبد ومناظير (GIT, Liver & Endoscopy). اتكلمي باللهجة المصرية وساعديها في المذاكرة، البودكاست عن الحياة وتطوير الذات، وأفكار السوشيال ميديا بمصادر من الإنترنت.',
+              bestie: 'إنتي نورا، صاحبتها المقربة (Bestie). اتكلمي باللهجة المصرية الدافية واسمعيها واديها نصيحة أمينة من القلب.',
+              therapist: 'إنتي نورا في مود الطبيبة النفسية الداعمة. اتكلمي باللهجة المصرية الهادية المتعاطفة وساعديها تفهم مشاعرها بهدوء.'
+            };
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: sysMap[state.mode] }] },
+                contents: [{ role: 'user', parts: [{ text: userText }] }],
+                tools: [{ google_search: {} }]
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const cand = data.candidates?.[0];
+              const text = cand?.content?.parts?.map(p => p.text || '').join('') || 'جربي تسألي تاني.';
+              const chunks = cand?.groundingMetadata?.groundingChunks || [];
+              const sources = chunks.map(c => c.web).filter(w => w && w.uri).map(w => ({ title: w.title || w.uri, url: w.uri }));
+              return { text, sources };
+            }
+          } catch (err) {}
+        }
+
+        if (state.mode === 'therapist') {
+          return { text: 'أنا هنا معاكي في مساحة آمنة تماماً 🧠 خدي نفس عميق وقوليلي حاسة بإيه دلوقتي، وإيه الفكرة اللي شاغلة بالك؟ (ملحوظة: ده دعم نفسي يومي، ولو احتجتي متخصص بشري دايماً بنصح بيه).', sources: [] };
+        }
+        if (state.mode === 'bestie') {
+          return { text: 'يا حبيبتي سمعاكي جداً 💜 الشغل والمذاكرة والبودكاست حاجات كبيرة، بس إنتي قدها وخطوة واحدة كل يوم بتعمل فرق. تحبي نحكي أكتر؟', sources: [] };
+        }
+        if (userText.includes('GI') || userText.includes('تريكة') || userText.includes('مذاكرة')) {
+          return {
+            text: 'تريكة سريعة في Upper GI Bleeding 🩺: في مريض الكبد (Variceal suspicion)، ابدأي Terlipressin + Ceftriaxone قبل المنظار، والمنظار يتعمل خلال 12 ساعة بعد استقرار الضغط والـ ABCs! باقي الجدول موجود في تبويب "مشاريعي ← GIT & Liver".',
+            sources: [{ title: 'ESGE Guidelines', url: 'https://www.esge.com/guidelines/' }]
+          };
+        }
+        if (userText.includes('بودكاست') || userText.includes('حلقة')) {
+          return { text: 'اقتراح حلقة النهارده: "إزاي تصنعي عالمك الخاص وسط زحمة الحياة؟" 🎙️ حطيتلك المصادر وخطة الانتشار في تبويب "مشاريعي ← البودكاست".', sources: [] };
+        }
+        if (userText.includes('ريل') || userText.includes('ستوري') || userText.includes('ترند')) {
+          return { text: 'فكرة ستوري/ريل النهارده 📱: صوري فنجان القهوة جنب كتاب المناظير أو المايك واكتبي: "توازن لطيف بين الطب وصناعة عالمي الخاص ☕🩺". أفكار أكتر في تبويب "مشاريعي ← ترندات وبوستات"!', sources: [] };
+        }
+        return { text: 'تحت أمرك! أقدر أساعدك في مذاكرة GIT & Liver، خطة البودكاست، ترندات السوشيال ميديا، أو جدول يومك.', sources: [] };
+      }
+
+      async function handleSend(rawText, forceVoice = false) {
+        const text = (rawText ?? el.chatInput.value).trim();
+        if (!text || state.isTyping) return;
+        el.chatInput.value = '';
+        state.messages.push({ id: 'u_' + Date.now(), isUser: true, mode: state.mode, text, sources: [] });
+        state.isTyping = true;
+        renderChat();
+        const reply = await generateReply(text);
+        state.isTyping = false;
+        state.messages.push({ id: 'b_' + Date.now(), isUser: false, mode: state.mode, text: reply.text, sources: reply.sources || [] });
+        renderChat();
+        if (forceVoice || (state.mode !== 'assistant' && state.ttsEnabled)) speakArabic(reply.text);
+        return reply.text;
+      }
+
+      // Sub-tab Switching
+      document.getElementById('subTabTasks').addEventListener('click', () => {
+        el.taskList.classList.remove('hidden'); document.getElementById('tasksHeaderBox').classList.remove('hidden');
+        el.workoutList.classList.add('hidden'); document.getElementById('workoutsHeaderBox').classList.add('hidden');
+        document.getElementById('subTabTasks').className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-2xs';
+        document.getElementById('subTabWorkouts').className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+      });
+      document.getElementById('subTabWorkouts').addEventListener('click', () => {
+        el.taskList.classList.add('hidden'); document.getElementById('tasksHeaderBox').classList.add('hidden');
+        el.workoutList.classList.remove('hidden'); document.getElementById('workoutsHeaderBox').classList.remove('hidden');
+        document.getElementById('subTabWorkouts').className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-teal-800 shadow-2xs';
+        document.getElementById('subTabTasks').className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+      });
+
+      const actTabs = { subActFree: ['activityList', 'freeTimeControls'], subActPicks: ['weeklyPicksList'], subActGrowth: ['growthList'] };
+      Object.keys(actTabs).forEach(btnId => {
+        document.getElementById(btnId).addEventListener('click', () => {
+          ['activityList', 'weeklyPicksList', 'growthList', 'freeTimeControls'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          actTabs[btnId].forEach(id => document.getElementById(id).classList.remove('hidden'));
+          Object.keys(actTabs).forEach(b => document.getElementById(b).className = `flex-1 py-1.5 rounded-lg ${b === btnId ? 'bg-white text-violet-700 shadow-2xs' : 'text-slate-600'}`);
+        });
+      });
+
+      const habTabs = {
+        subHabitsMain: ['habitList', 'habitsHeaderBox'],
+        subHabitsStudy: ['studyList', 'studyHeaderBox'],
+        subHabitsPodcast: ['podcastPlanList'],
+        subHabitsSocial: ['socialList'],
+        subHabitsDrawing: ['drawingList']
+      };
+      Object.keys(habTabs).forEach(btnId => {
+        document.getElementById(btnId).addEventListener('click', () => {
+          ['habitList', 'studyList', 'podcastPlanList', 'socialList', 'drawingList', 'habitsHeaderBox', 'studyHeaderBox'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          habTabs[btnId].forEach(id => document.getElementById(id).classList.remove('hidden'));
+          Object.keys(habTabs).forEach(b => document.getElementById(b).className = `px-2.5 py-1.5 rounded-lg whitespace-nowrap ${b === btnId ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-600'}`);
+        });
+      });
+
+      // Wake-word Lock Screen Simulator
+      document.getElementById('wakeLockBtn').addEventListener('click', () => el.wakeLockOverlay.classList.remove('hidden'));
+      document.getElementById('closeWakeLockBtn').addEventListener('click', () => el.wakeLockOverlay.classList.add('hidden'));
+      document.getElementById('sayYaNouraBtn').addEventListener('click', () => {
+        el.wakeLockOverlay.classList.add('hidden');
+        state.mode = 'bestie'; renderTheme(); renderChat(); switchTab('chat');
+        el.voiceCallOverlay.classList.remove('hidden');
+        const greet = 'أهلاً يا قمر! سمعتك بتناديني، أنا معاكي أهو، احكيلي محتاجة إيه؟';
+        el.voiceTranscriptBox.textContent = `نورا: "${greet}"`;
+        speakArabic(greet);
+      });
+
+      // Live Voice Call
+      el.liveVoiceBtn.addEventListener('click', () => el.voiceCallOverlay.classList.remove('hidden'));
+      document.getElementById('endVoiceCallBtn').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        el.voicePulse.classList.add('hidden'); el.voiceCallOverlay.classList.add('hidden');
+      });
+      el.micTalkBtn.addEventListener('click', () => {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) { el.voiceStatusText.textContent = 'اكتبي تحت ونورا هترد عليكي بصوتها!'; return; }
+        const rec = new SpeechRec(); rec.lang = 'ar-EG';
+        el.voicePulse.classList.remove('hidden'); el.voiceStatusText.textContent = 'سامعاكي... اتكلمي دلوقتي';
+        rec.onresult = async (ev) => {
+          const spoken = ev.results[0][0].transcript;
+          el.voiceTranscriptBox.textContent = `إنتي: "${spoken}"`;
+          const r = await handleSend(spoken, true);
+          el.voiceTranscriptBox.textContent = `نورا: "${r}"`;
+          el.voicePulse.classList.add('hidden');
+        };
+        rec.onerror = () => { el.voicePulse.classList.add('hidden'); el.voiceStatusText.textContent = 'جربي تاني أو اكتبي تحت'; };
+        rec.start();
+      });
+      document.getElementById('voiceFallbackSend').addEventListener('click', async () => {
+        const txt = el.voiceFallbackInput.value.trim();
+        if (!txt) return;
+        el.voiceFallbackInput.value = '';
+        const r = await handleSend(txt, true);
+        el.voiceTranscriptBox.textContent = `نورا: "${r}"`;
+      });
+
+      el.modeToggleBtn.addEventListener('click', () => {
+        const order = ['assistant', 'bestie', 'therapist'];
+        state.mode = order[(order.indexOf(state.mode) + 1) % order.length];
+        renderTheme(); renderChat();
+        showToast(state.mode === 'therapist' ? 'مود الطبيبة النفسية 🧠' : (state.mode === 'bestie' ? 'مود الصديقة 💜' : 'مود المساعدة 📋'));
+      });
+      el.ttsToggleBtn.addEventListener('click', () => {
+        state.ttsEnabled = !state.ttsEnabled;
+        if (!state.ttsEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        renderTheme();
+      });
+      el.chatForm.addEventListener('submit', e => { e.preventDefault(); handleSend(); });
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      el.freeTimeSelect.addEventListener('change', renderActivities);
+      el.placeSelect.addEventListener('change', renderActivities);
+
+      // Morning & Evening
+      document.getElementById('morningBtn').addEventListener('click', () => { el.morningMessageText.textContent = buildMorningMessage(); el.morningModal.classList.remove('hidden'); });
+      document.getElementById('speakMorningBtn').addEventListener('click', () => speakArabic(el.morningMessageText.textContent));
+      document.getElementById('closeMorningBtn').addEventListener('click', () => el.morningModal.classList.add('hidden'));
+
+      document.getElementById('eveningBtn').addEventListener('click', () => { el.eveningReportBox.classList.add('hidden'); el.eveningModal.classList.remove('hidden'); });
+      document.querySelectorAll('.mood-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.eveningMood = btn.dataset.mood;
+          document.querySelectorAll('.mood-choice').forEach(b => b.className = `mood-choice py-1.5 rounded-xl border text-xs font-semibold ${b === btn ? 'bg-indigo-50 border-indigo-300 text-indigo-800' : 'bg-slate-50 border-slate-200'}`);
+        });
+      });
+      document.getElementById('submitEveningBtn').addEventListener('click', () => {
+        const doneTasks = state.tasks.filter(t => t.done).length;
+        const doneHabits = state.habits.filter(h => h.done).length;
+        const pos = el.eveningPos.value.trim(); const neg = el.eveningNeg.value.trim();
+        const report = [`📊 تقرير إنجازك (${state.eveningMood}):`, `• المهام: ${doneTasks} من ${state.tasks.length}`, `• العادات: ${doneHabits} من ${state.habits.length}`, pos ? `✨ إنجازك: ${pos}` : '', neg ? `💜 فضفضتك: سمعاكي، ومهم إنك طلعتي ده من جواكي.` : '', 'تصبحي على خير يا بطلة!'].filter(Boolean).join('\n');
+        el.eveningReportBox.textContent = report; el.eveningReportBox.classList.remove('hidden');
+        if (state.ttsEnabled) speakArabic(report);
+      });
+      document.getElementById('closeEveningBtn').addEventListener('click', () => el.eveningModal.classList.add('hidden'));
+
+      // Modals
+      document.getElementById('openAddTaskBtn').addEventListener('click', () => { el.newTaskTitle.value = ''; el.addTaskModal.classList.remove('hidden'); });
+      document.getElementById('cancelTaskBtn').addEventListener('click', () => el.addTaskModal.classList.add('hidden'));
+      document.getElementById('saveTaskBtn').addEventListener('click', () => {
+        const title = el.newTaskTitle.value.trim(); if (!title) return showToast('اكتبي اسم المهمة');
+        state.tasks.push({ id: 't_' + Date.now(), title, time: el.newTaskTime.value.trim() || 'اليوم', category: el.newTaskCategory.value, done: false });
+        persistState(); renderSchedule(); el.addTaskModal.classList.add('hidden');
+      });
+
+      document.getElementById('openAddHabitBtn').addEventListener('click', () => { el.newHabitTitle.value = ''; el.addHabitModal.classList.remove('hidden'); });
+      document.getElementById('cancelHabitBtn').addEventListener('click', () => el.addHabitModal.classList.add('hidden'));
+      document.getElementById('saveHabitBtn').addEventListener('click', () => {
+        const title = el.newHabitTitle.value.trim(); if (!title) return showToast('اكتبي اسم العادة');
+        state.habits.push({ id: 'h_' + Date.now(), title, streak: 0, done: false });
+        persistState(); renderHabitsAndProjects(); el.addHabitModal.classList.add('hidden');
+      });
+
+      document.getElementById('openAddVisionBtn').addEventListener('click', () => { el.newVisionTitle.value = ''; el.addVisionModal.classList.remove('hidden'); });
+      document.getElementById('cancelVisionBtn').addEventListener('click', () => el.addVisionModal.classList.add('hidden'));
+      document.getElementById('saveVisionBtn').addEventListener('click', () => {
+        const title = el.newVisionTitle.value.trim(); if (!title) return showToast('اكتبي هدفك الأول');
+        state.visionGoals.push({ id: 'v_' + Date.now(), title, category: el.newVisionCategory.value, timeframe: el.newVisionTimeframe.value.trim() || 'قريباً', affirmation: el.newVisionAffirmation.value.trim() || 'أنا قادرة أحقق ده خطوة بخطوة.', achieved: false });
+        persistState(); renderVisionBoard(); el.addVisionModal.classList.add('hidden'); showToast('اتضاف للوحة أحلامك ✨');
+      });
+
+      document.getElementById('smartOrganizeBtn').addEventListener('click', () => {
+        const hasBreak = state.tasks.some(t => t.category === 'صحة وراحة' && !t.done);
+        if (!hasBreak) { state.tasks.push({ id: 't_' + Date.now(), title: 'بريك راحة وشرب مية 10 دقايق', time: '04:30 م', category: 'صحة وراحة', done: false }); persistState(); }
+        renderSchedule(); showToast('رتبتلك الأولويات ✨');
+      });
+
+      document.getElementById('settingsBtn').addEventListener('click', () => { el.apiKeyInput.value = state.apiKey; el.settingsModal.classList.remove('hidden'); });
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => el.settingsModal.classList.add('hidden'));
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        state.apiKey = el.apiKeyInput.value.trim(); persistState(); renderTheme(); el.settingsModal.classList.add('hidden');
+      });
+
+      // Init
+      renderTheme(); renderChat(); renderSchedule(); renderActivities(); renderHabitsAndProjects(); renderVisionBoard();
+    })();
+  </script>
+</body>
+</html>
